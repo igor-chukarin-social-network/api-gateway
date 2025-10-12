@@ -17,7 +17,7 @@ build_image:
     - docker login -u vav396 -p $DOCKER_PASSWORD
     - docker push $DOCKER_IMAGE
   only:
-    - master
+    - main
 
 deploy_to_server:
   stage: deploy
@@ -31,4 +31,4 @@ deploy_to_server:
   script:
     - ssh -p $SERVER_PORT $SERVER_USER@$SERVER_HOST "cd ~/infrastructure && docker compose -f gateway.yml down && docker rmi vav396/api-gateway:latest --force && docker pull $DOCKER_IMAGE && docker compose -f gateway.yml up -d"
   only:
-    - master
+    - main
