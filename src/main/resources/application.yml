@@ -27,6 +27,11 @@ spring:
           predicates:
             - Path=/api/account/**
 
+        - id: ms-friend-api
+          uri: lb://ms-friend
+          predicates:
+            - Path=/api/v1/freinds/**
+
       discovery:
         locator:
           enabled: true
@@ -44,5 +49,4 @@ spring:
     client:
       service-url:
         defaultZone: ${eureka.client.service-url.defaultZone:http://ms-eureka:8761/eureka/}
-
 
