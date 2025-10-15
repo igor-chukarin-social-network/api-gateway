@@ -24,7 +24,8 @@ deploy_to_server:
   script:
     - echo "Обновляем микросервис api-gateway"
     - cd /home/mvsbx/infrastructure
-    - docker compose -f gateway.yml down || echo "Контейнер не запущен — продолжаем"
+    - docker compose -f gateway.yml down || echo "Контейнер уже остановлен"
+    - docker rm ms-gateway || echo "Контейнер уже удалён"
     - docker pull $DOCKER_IMAGE
     - docker tag $DOCKER_IMAGE api-gateway:latest
     - docker compose -f gateway.yml up -d
