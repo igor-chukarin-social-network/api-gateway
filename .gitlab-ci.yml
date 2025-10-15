@@ -23,7 +23,7 @@ deploy_to_server:
   stage: deploy
   script:
     - echo "Обновляем микросервис api-gateway"
-    - cd ~/infrastructure
+    - cd /home/mvsbx/infrastructure
     - docker compose -f gateway.yml down || echo "Контейнер не запущен — продолжаем"
     - docker pull $DOCKER_IMAGE
     - docker tag $DOCKER_IMAGE api-gateway:latest
