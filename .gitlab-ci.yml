@@ -1,0 +1,36 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  DOCKER_IMAGE: vav396/api-gateway:latest
+  SERVER_USER: mvsbx
+  SERVER_HOST: 185.129.146.54
+  SERVER_PORT: 2222
+
+build_image:
+  stage: build
+  image: maven:3.8.6-openjdk-11
+  script:
+    - mvn clean package -DskipTests
+    - docker build -t $DOCKER_IMAGE .
+    - docker login -u vav396 -p $DOCKER_PASSWORD
+    - docker push $DOCKER_IMAGE
+  only:
+    - master
+
+deploy_to_server:
+  stage: deploy
+  script:
+    - echo "$SSH_PRIVATE_KEY" > ssh_key
+    - chmod 600 ssh_key
+    - ssh-keyscan -p $SERVER_PORT $SERVER_HOST >> ~/.ssh/known_hosts 2>/dev/null || true
+    - ssh -i ssh_key -p $SERVER_PORT -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_HOST "
+      cd ~/infrastructure &&
+      docker compose -f gateway.yml down &&
+      docker pull $DOCKER_IMAGE &&
+      docker compose -f gateway.yml up -d
+      "
+    - rm ssh_key
+  only:
+    - master
