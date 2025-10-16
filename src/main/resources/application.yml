@@ -27,6 +27,11 @@ spring:
           predicates:
             - Path=/api/account/**
 
+        - id: ms-friend-api
+          uri: lb://ms-friend
+          predicates:
+            - Path=/api/v1/friends/**
+
       discovery:
         locator:
           enabled: true
