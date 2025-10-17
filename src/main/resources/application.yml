@@ -11,21 +11,21 @@ spring:
         - id: mc-account-api-docs
           uri: lb://mc-account
           predicates:
-            - Path=/api/account/v3/api-docs
+            - Path=/api/v1/account/v3/api-docs
           filters:
             - StripPrefix=2
 
         - id: mc-account-swagger-ui
           uri: lb://mc-account
           predicates:
-            - Path=/api/account/swagger-ui/**
+            - Path=/api/v1/account/swagger-ui/**
           filters:
             - StripPrefix=3
 
         - id: mc-account-api
           uri: lb://mc-account
           predicates:
-            - Path=/api/account/**
+            - Path=/api/v1/account/**
 
         - id: ms-friend-api
           uri: lb://ms-friend
