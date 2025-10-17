@@ -33,7 +33,7 @@ deploy_to_server:
     - docker rm ms-gateway-new || echo "ms-gateway-new не существует"
 
     # 3. Запускаем новый контейнер
-    - docker run -d --name ms-gateway-new -p 8765:8080 -e SERVER_PORT=8080 vav396/api-gateway:latest
+    - docker run -d --name ms-gateway-new --network=infrastructure_social-network -p 8765:8080 -e SERVER_PORT=8080 vav396/api-gateway:latest
 
     # 4. Ждём 10 секунд, чтобы приложение стартовало
     - sleep 10
