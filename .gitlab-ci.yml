@@ -22,12 +22,38 @@ build_image:
 deploy_to_server:
   stage: deploy
   script:
-    - echo "Обновляем микросервис api-gateway"
+    - echo "Запускаем обновление api-gateway без остановки старой версии"
     - cd /home/mvsbx/infrastructure
-    - docker compose -f gateway.yml down || echo "Контейнер уже остановлен"
-    - docker rm ms-gateway || echo "Контейнер уже удалён"
+
+    # 1. Скачиваем новый образ
     - docker pull $DOCKER_IMAGE
-    - docker tag $DOCKER_IMAGE api-gateway:latest
-    - docker compose -f gateway.yml up -d
+
+    # 2. Удаляем старый контейнер ms-gateway-new (если остался от прошлого запуска)
+    - docker stop ms-gateway-new || echo "ms-gateway-new не запущен"
+    - docker rm ms-gateway-new || echo "ms-gateway-new не существует"
+
+    # 3. Опционально: освободим порт 8765, если занят
+    - sudo kill -9 $(sudo lsof -t -i:8765) || echo "Порт 8765 не занят процессом"
+
+    # 4. Останавливаем старый ms-gateway (если запущен)
+    - docker stop ms-gateway || echo "ms-gateway не запущен"
+    - docker rm ms-gateway || echo "ms-gateway не существует"
+
+    # 5. Запускаем новый контейнер
+    - docker run -d --name ms-gateway-new --network=infrastructure_social-network -p 8765:8080 -e SERVER_PORT=8080
+      -e eureka.client.service-url.defaultZone=http://ms-eureka:8761/eureka/ vav396/api-gateway:latest
+
+    # 6. Ждём 10 секунд, чтобы приложение стартовало
+    - sleep 10
+
+    # 7. Проверяем, что новый контейнер запущен
+    - docker ps | grep ms-gateway-new
+
+    # 8. Переименовываем новый контейнер на правильное имя
+    - docker rename ms-gateway-new ms-gateway
+
+    # 9. Проверяем, что правильный контейнер запущен
+    - docker ps | grep ms-gateway
+
   only:
     - master
