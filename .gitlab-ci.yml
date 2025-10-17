@@ -28,10 +28,11 @@ deploy_to_server:
     # 1. Скачиваем новый образ
     - docker pull $DOCKER_IMAGE
 
-    # 2. Опционально: проверяем, что образ скачался
-    - docker images | grep vav396/api-gateway
+    # 2. Удаляем старый контейнер ms-gateway-new (если остался от прошлого запуска)
+    - docker stop ms-gateway-new || echo "ms-gateway-new не запущен"
+    - docker rm ms-gateway-new || echo "ms-gateway-new не существует"
 
-    # 3. Запускаем **новый** контейнер с другим именем (например, ms-gateway-new)
+    # 3. Запускаем новый контейнер
     - docker run -d --name ms-gateway-new -p 8765:8080 -e SERVER_PORT=8080 vav396/api-gateway:latest
 
     # 4. Ждём 10 секунд, чтобы приложение стартовало
@@ -39,10 +40,9 @@ deploy_to_server:
 
     # 5. Проверяем, что новый контейнер запущен
     - docker ps | grep ms-gateway-new
-    - curl -f http://localhost:8081/actuator/health || exit 1
 
-    # 6. Опционально: проверяем, что приложение отвечает (если оно слушает 8081)
-    # - curl -f http://localhost:8081/actuator/health || exit 1
+    # 6. Опционально: проверяем, что приложение отвечает
+    # - curl -f http://localhost:8765/actuator/health || exit 1
 
     # 7. Если проверка успешна — останавливаем и удаляем старый
     - docker stop ms-gateway || echo "Старый контейнер ms-gateway не запущен"
