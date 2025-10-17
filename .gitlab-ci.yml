@@ -22,12 +22,36 @@ build_image:
 deploy_to_server:
   stage: deploy
   script:
-    - echo "Обновляем микросервис api-gateway"
+    - echo "Запускаем обновление api-gateway без остановки старой версии"
     - cd /home/mvsbx/infrastructure
-    - docker compose -f gateway.yml down || echo "Контейнер уже остановлен"
-    - docker rm ms-gateway || echo "Контейнер уже удалён"
+
+    # 1. Скачиваем новый образ
     - docker pull $DOCKER_IMAGE
-    - docker tag $DOCKER_IMAGE api-gateway:latest
-    - docker compose -f gateway.yml up -d
+
+    # 2. Опционально: проверяем, что образ скачался
+    - docker images | grep vav396/api-gateway
+
+    # 3. Запускаем **новый** контейнер с другим именем (например, ms-gateway-new)
+    - docker run -d --name ms-gateway-new --network=host -e SERVER_PORT=8081 vav396/api-gateway:latest
+
+    # 4. Ждём 10 секунд, чтобы приложение стартовало
+    - sleep 10
+
+    # 5. Проверяем, что новый контейнер запущен
+    - docker ps | grep ms-gateway-new
+
+    # 6. Опционально: проверяем, что приложение отвечает (если оно слушает 8081)
+    # - curl -f http://localhost:8081/actuator/health || exit 1
+
+    # 7. Если проверка успешна — останавливаем и удаляем старый
+    - docker stop ms-gateway || echo "Старый контейнер ms-gateway не запущен"
+    - docker rm ms-gateway || echo "Старый контейнер ms-gateway не существует"
+
+    # 8. Переименовываем новый контейнер на правильное имя
+    - docker rename ms-gateway-new ms-gateway
+
+    # 9. Проверяем, что правильный контейнер запущен
+    - docker ps | grep ms-gateway
+
   only:
     - master
