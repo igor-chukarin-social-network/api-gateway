@@ -32,13 +32,14 @@ deploy_to_server:
     - docker images | grep vav396/api-gateway
 
     # 3. Запускаем **новый** контейнер с другим именем (например, ms-gateway-new)
-    - docker run -d --name ms-gateway-new --network=host -e SERVER_PORT=8081 vav396/api-gateway:latest
+    - docker run -d --name ms-gateway-new -p 8081:8080 -e SERVER_PORT=8080 vav396/api-gateway:latest
 
     # 4. Ждём 10 секунд, чтобы приложение стартовало
     - sleep 10
 
     # 5. Проверяем, что новый контейнер запущен
     - docker ps | grep ms-gateway-new
+    - curl -f http://localhost:8081/actuator/health || exit 1
 
     # 6. Опционально: проверяем, что приложение отвечает (если оно слушает 8081)
     # - curl -f http://localhost:8081/actuator/health || exit 1
