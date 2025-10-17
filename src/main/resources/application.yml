@@ -40,7 +40,7 @@ spring:
         - id: mc-notifications
           uri: lb://mc-notifications
           predicates:
-            - Path=/api/v1/notifications/*
+            - Path=/api/v1/notifications/**
 
         - id: dialog-service-api
           uri: lb://dialog-service
