@@ -40,7 +40,8 @@ deploy_to_server:
     - docker rm ms-gateway || echo "ms-gateway не существует"
 
     # 5. Запускаем новый контейнер
-    - docker run -d --name ms-gateway-new --network=infrastructure_social-network -p 8765:8080 -e SERVER_PORT=8080 vav396/api-gateway:latest
+    - docker run -d --name ms-gateway-new --network=infrastructure_social-network -p 8765:8080 -e SERVER_PORT=8080
+      -e eureka.client.service-url.defaultZone=http://ms-eureka:8761/eureka/ vav396/api-gateway:latest
 
     # 6. Ждём 10 секунд, чтобы приложение стартовало
     - sleep 10
