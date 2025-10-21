@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: mc-gateway
+    name: ms-gateway
 
   cloud:
     gateway:
@@ -72,7 +72,7 @@ spring:
 
     instance:
       hostname: api-gateway
-      appname: mc-gateway
+      appname: ms-gateway
       prefer-ip-address: false
 
 management:
