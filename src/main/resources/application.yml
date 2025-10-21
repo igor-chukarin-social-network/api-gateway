@@ -85,3 +85,7 @@ management:
     web:
       exposure:
         include: health,info,gateway
+
+springdoc:
+  swagger-ui:
+    url: /api/v1/account/v3/api-docs
