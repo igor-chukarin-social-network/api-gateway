@@ -69,3 +69,17 @@ spring:
     client:
       service-url:
         defaultZone: ${eureka.client.service-url.defaultZone:http://ms-eureka:8761/eureka/}
+
+    instance:
+      hostname: api-gateway
+      appname: API-GATEWAY
+      prefer-ip-address: false
+
+management:
+  endpoint:
+    gateway:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
