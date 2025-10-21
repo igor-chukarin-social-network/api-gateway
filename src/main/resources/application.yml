@@ -11,7 +11,7 @@ spring:
         - id: mc-account-api-docs
           uri: lb://mc-account
           predicates:
-            - Path=/api/v1/account/api-docs
+            - Path=/api/v1/account/v3/api-docs
           filters:
             - StripPrefix=3
 
