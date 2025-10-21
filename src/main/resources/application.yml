@@ -8,6 +8,14 @@ spring:
   cloud:
     gateway:
       routes:
+
+        - id: mc-account-api-docs-root
+          uri: lb://mc-account
+          predicates:
+            - Path=/v3/api-docs
+          filters:
+            - RewritePath=/v3/api-docs, /api/v1/account/v3/api-docs
+
         - id: mc-account-api-docs
           uri: lb://mc-account
           predicates:
