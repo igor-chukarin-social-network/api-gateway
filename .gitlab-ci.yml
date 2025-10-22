@@ -28,20 +28,26 @@ deploy_to_server:
     # 1. Скачиваем новый образ
     - docker pull $DOCKER_IMAGE
 
-    # 2. Удаляем старый контейнер ms-gateway-new (если остался от прошлого запуска)
+    # 2. Удаляем временный контейнер ms-gateway-new (если остался от прошлого запуска)
     - docker stop ms-gateway-new || echo "ms-gateway-new не запущен"
     - docker rm ms-gateway-new || echo "ms-gateway-new не существует"
 
-    # 3. Опционально: освободим порт 8765, если занят
+    # 3. Опционально: освободим порт 8765, если занят (например, java-процессом)
     - sudo kill -9 $(sudo lsof -t -i:8765) || echo "Порт 8765 не занят процессом"
 
-    # 4. Останавливаем старый ms-gateway (если запущен)
+    # 4. Останавливаем и удаляем старый основной контейнер ms-gateway (если он ещё работает)
     - docker stop ms-gateway || echo "ms-gateway не запущен"
     - docker rm ms-gateway || echo "ms-gateway не существует"
 
-    # 5. Запускаем новый контейнер
-    - docker run -d --name ms-gateway-new --network=infrastructure_social-network -p 8765:8080 -e SERVER_PORT=8080
-      -e eureka.client.service-url.defaultZone=http://ms-eureka:8761/eureka/ vav396/api-gateway:latest
+    # 5. Запускаем НОВЫЙ контейнер с правильными настройками
+    - docker run -d \
+      --name ms-gateway-new \
+      --network infrastructure_social-network \
+      --network frontend_gateway_network \
+      -p 8765:8765 \
+      -e SERVER_PORT=8765 \
+      -e eureka.client.service-url.defaultZone=http://ms-eureka:8761/eureka/ \
+      vav396/api-gateway:latest
 
     # 6. Ждём 10 секунд, чтобы приложение стартовало
     - sleep 10
@@ -49,10 +55,10 @@ deploy_to_server:
     # 7. Проверяем, что новый контейнер запущен
     - docker ps | grep ms-gateway-new
 
-    # 8. Переименовываем новый контейнер на правильное имя
+    # 8. Переименовываем временный контейнер на постоянное имя
     - docker rename ms-gateway-new ms-gateway
 
-    # 9. Проверяем, что правильный контейнер запущен
+    # 9. Финальная проверка: должен быть контейнер с именем ms-gateway
     - docker ps | grep ms-gateway
 
   only:
