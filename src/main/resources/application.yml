@@ -97,3 +97,10 @@ management:
 springdoc:
   swagger-ui:
     url: /api/v1/account/v3/api-docs
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    ru.skillbox.socialnetwork.apigateway: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
