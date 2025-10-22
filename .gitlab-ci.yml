@@ -10,7 +10,7 @@ variables:
 
 build_image:
   stage: build
-  image: maven:3.8.6-openjdk-11
+  image: maven:3.9-openjdk-21
   script:
     - mvn clean package -DskipTests
     - docker build -t $DOCKER_IMAGE .
@@ -22,38 +22,12 @@ build_image:
 deploy_to_server:
   stage: deploy
   script:
-    - echo "Запускаем обновление api-gateway без остановки старой версии"
-    - cd /home/mvsbx/infrastructure
-
-    # 1. Скачиваем новый образ
-    - docker pull $DOCKER_IMAGE
-
-    # 2. Удаляем временный контейнер ms-gateway-new (если остался от прошлого запуска)
-    - docker stop ms-gateway-new || echo "ms-gateway-new не запущен"
-    - docker rm ms-gateway-new || echo "ms-gateway-new не существует"
-
-    # 3. Опционально: освободим порт 8765, если занят (например, java-процессом)
-    - sudo kill -9 $(sudo lsof -t -i:8765) || echo "Порт 8765 не занят процессом"
-
-    # 4. Останавливаем и удаляем старый основной контейнер ms-gateway (если он ещё работает)
-    - docker stop ms-gateway || echo "ms-gateway не запущен"
-    - docker rm ms-gateway || echo "ms-gateway не существует"
-
-    # 5. Запускаем НОВЫЙ контейнер с правильными настройками
-    - docker run -d --name ms-gateway-new --network infrastructure_social-network --network frontend_gateway_network 
-     -p 8765:8765 -e SERVER_PORT=8765 -e eureka.client.service-url.defaultZone=http://ms-eureka:8761/eureka/ vav396/api-gateway:latest
-
-    # 6. Ждём 10 секунд, чтобы приложение стартовало
-    - sleep 10
-
-    # 7. Проверяем, что новый контейнер запущен
-    - docker ps | grep ms-gateway-new
-
-    # 8. Переименовываем временный контейнер на постоянное имя
-    - docker rename ms-gateway-new ms-gateway
-
-    # 9. Финальная проверка: должен быть контейнер с именем ms-gateway
-    - docker ps | grep ms-gateway
+    - echo "Обновляем api-gateway с использованием Docker Compose"
+    - cd /home/mvsbx/gateway
+    - docker compose down || echo "Контейнер не был запущен"
+    - docker pull vav396/api-gateway:latest
+    - docker compose up -d --force-recreate
+    - docker image prune -f
 
   only:
     - master
