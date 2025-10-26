@@ -52,8 +52,8 @@ spring:
           predicates:
             - Path=/api/v1/notifications/**
 
-        - id: mc-integration
-          uri: lb://mc-integration
+        - id: ms-integration
+          uri: lb://ms-integration
           predicates:
             - Path=/api/v1/geo/**,/api/v1/storage/**
 
