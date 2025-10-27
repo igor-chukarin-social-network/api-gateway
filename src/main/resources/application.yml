@@ -48,8 +48,6 @@ spring:
           uri: lb://mc-account
           predicates:
             - Path=/api/v1/account/**
-          filters:
-            - RewritePath=/api/v1/account/(?<path>.*), /api/v1/${path}
 
         - id: ms-friend-api
           uri: lb://ms-friend
