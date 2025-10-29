@@ -77,7 +77,7 @@ spring:
             - Path=/chat.sendMessage
 
         - id: post-service-api
-          uri: lb://mc-post
+          uri: lb://post-service
           predicates:
             - Path=/api/v1/post/**
 
