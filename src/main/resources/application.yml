@@ -76,6 +76,11 @@ spring:
           predicates:
             - Path=/chat.sendMessage
 
+        - id: post-service-api
+          uri: lb://mc-post
+          predicates:
+            - Path=/api/v1/post/**
+
       discovery:
         locator:
           enabled: true
