@@ -11,15 +11,11 @@ spring:
         corsConfigurations:
           '[/**]':
             allowedOrigins:
-              - "http://185.129.146.54:8765"
-              - "http://185.129.146.54:3131"
+              - "*"
             allowedMethods:
-              - GET
-              - POST
-              - PUT
-              - DELETE
-              - OPTIONS
-            allowedHeaders: "*"
+              - "*"
+            allowedHeaders: 
+              - "*"
             allowCredentials: true
 
       routes:
