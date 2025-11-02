@@ -70,11 +70,16 @@ spring:
           uri: lb://dialog-service
           predicates:
             - Path=/api/v1/dialogs/**
-
         - id: dialog-service-chat
           uri: lb://dialog-service
           predicates:
             - Path=/chat.sendMessage
+        - id: dialog-service-ws
+          uri: lb://dialog-service
+          predicates:
+            - Path=/ws/**
+          filters:
+            - StripPrefix=0
 
         - id: post-service-api
           uri: lb://post-service
