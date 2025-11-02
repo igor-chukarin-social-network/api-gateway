@@ -77,7 +77,7 @@ spring:
         - id: dialog-service-ws
           uri: lb://dialog-service
           predicates:
-            - Path=/ws/**
+            - Path=/api/v1/streaming/ws
           filters:
             - StripPrefix=0
 
