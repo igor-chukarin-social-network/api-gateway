@@ -99,15 +99,10 @@ spring:
         ui:
           path: /swagger-ui.html
 
-  eureka:
-    client:
-      service-url:
-        defaultZone: ${eureka.client.service-url.defaultZone:http://ms-eureka:8761/eureka/}
-
-    instance:
-      hostname: api-gateway
-      appname: ms-gateway
-      prefer-ip-address: false
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICE_URL_DEFAULT_ZONE}
 
 management:
   endpoint:

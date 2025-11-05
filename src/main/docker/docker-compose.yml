@@ -7,7 +7,7 @@ services:
       - "8765:8765"
     environment:
       - SERVER_PORT=8765
-      - eureka.client.service-url.defaultZone=http://ms-eureka:8761/eureka/
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULT_ZONE=http://ms-eureka:8761/eureka/
     networks:
       - infrastructure_social-network
       - frontend_gateway_network
