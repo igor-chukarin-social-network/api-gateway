@@ -26,6 +26,13 @@ spring:
             - Path=/v3/api-docs
           filters:
             - RewritePath=/v3/api-docs, /api/v1/account/v3/api-docs
+            -
+        - id: post-service-api
+          uri: http://mc-post:8085
+          predicates:
+            - Path=/api/v1/post/**
+          filters:
+            - RemoveRequestHeader=Expect
 
         - id: mc-account-api-docs
           uri: lb://mc-account
