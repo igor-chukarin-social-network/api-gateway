@@ -23,7 +23,7 @@ deploy_to_server:
   stage: deploy
   script:
     - echo "Обновляем api-gateway с использованием Docker Compose"
-    - cd /home/javapro_team58/gateway
+    - cd /root/javapro_team58/gateway
     - docker compose down || echo "Контейнер не был запущен"
     - docker pull vav396/api-gateway:latest
     - docker compose up -d --force-recreate
