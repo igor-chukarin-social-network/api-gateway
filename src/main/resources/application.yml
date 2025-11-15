@@ -11,7 +11,7 @@ spring:
         corsConfigurations:
           '[/**]':
             allowedOrigins:
-              - "http://185.129.146.54:3131"
+              - "${ALLOWED_ORIGIN}"
             allowedMethods:
               - "*"
             allowedHeaders: 
