@@ -11,7 +11,7 @@ spring:
         corsConfigurations:
           '[/**]':
             allowedOrigins:
-              - "http://185.129.146.54:3131"
+              - "${ALLOWED_ORIGIN}"
             allowedMethods:
               - "*"
             allowedHeaders: 
@@ -26,7 +26,7 @@ spring:
             - Path=/v3/api-docs
           filters:
             - RewritePath=/v3/api-docs, /api/v1/account/v3/api-docs
-            -
+
         - id: post-service-api
           uri: lb://mc-post
           predicates:
