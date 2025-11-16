@@ -88,10 +88,7 @@ spring:
           filters:
             - StripPrefix=0
 
-        - id: post-service-api
-          uri: lb://post-service
-          predicates:
-            - Path=/api/v1/post/**
+
 
       discovery:
         locator:
