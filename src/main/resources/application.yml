@@ -20,6 +20,18 @@ spring:
 
       routes:
 
+        - id: ms-friend-api
+          uri: lb://ms-friend
+          predicates:
+            - Path=/api/v1/friends/**
+
+        - id: ms-friend-search-api
+          uri: lb://ms-friend
+          predicates:
+            - Path=/api/v1/account/search/statusCode
+          filters:
+            - RewritePath=/api/v1/account/search/statusCode, /api/v1/friends
+
         - id: mc-account-api-docs-root
           uri: lb://mc-account
           predicates:
@@ -52,18 +64,6 @@ spring:
           uri: lb://mc-account
           predicates:
             - Path=/api/v1/account/**
-
-        - id: ms-friend-api
-          uri: lb://ms-friend
-          predicates:
-            - Path=/api/v1/friends/**
-
-        - id: ms-friend-search-api
-          uri: lb://ms-friend
-          predicates:
-            - Path=/api/v1/account/search/statusCode
-          filters:
-            - RewritePath=/api/v1/account/search/statusCode, /api/v1/friends
 
         - id: mc-authentication
           uri: lb://mc-authentication
