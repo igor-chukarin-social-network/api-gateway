@@ -63,7 +63,7 @@ spring:
           predicates:
             - Path=/api/v1/account/search/statusCode
           filters:
-            - RewritePath=/api/v1/account/search/statusCode, /api/v1/friend/search/statusCode
+            - RewritePath=/api/v1/account/search/statusCode, /api/v1/friends/statusCode
             - StripPrefix=2
 
         - id: mc-authentication
