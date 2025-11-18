@@ -7,6 +7,10 @@ spring:
 
   cloud:
     gateway:
+      httpclient:
+        websocket:
+          max-frame-payload-length: 65536
+        connect-timeout: 10000
       globalcors:
         corsConfigurations:
           '[/**]':
