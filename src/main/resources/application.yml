@@ -11,7 +11,7 @@ spring:
       httpclient:
         websocket:
           max-frame-payload-length: 65536
-          idle-timeout-millis: 3600s
+          idle-timeout-millis: 3600000
         connect-timeout: 10000
 
       globalcors:
