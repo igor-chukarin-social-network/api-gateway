@@ -94,7 +94,9 @@ spring:
             - Path=/api/v1/streaming/ws
           filters:
             - StripPrefix=0
-
+            - name: PreserveHostHeader
+          metadata:
+            websocket: true
 
 
       discovery:
