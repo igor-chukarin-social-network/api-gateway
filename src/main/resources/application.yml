@@ -64,7 +64,6 @@ spring:
             - Path=/api/v1/account/search/statusCode
           filters:
             - RewritePath=/api/v1/account/search/statusCode, /api/v1/friends
-            - StripPrefix=2
 
         - id: mc-authentication
           uri: lb://mc-authentication
