@@ -100,7 +100,7 @@ spring:
           predicates:
             - Path=/api/v1/streaming/ws
           filters:
-            - StripPrefix=0
+            - RewritePath=/api/v1/streaming/ws, /ws
             - name: PreserveHostHeader
           metadata:
             websocket: true
