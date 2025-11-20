@@ -26,18 +26,33 @@ spring:
             allowCredentials: true
 
       routes:
-
-        - id: ms-friend-api
+        # Во фронтенде есть баг: в блоке рекомендуемых друзей возвращается
+        # список всех пользователей вместо по-настоящему рекомендованных.
+        #
+        # Этот роутинг создан для решения проблемы. Запрос при наличии
+        # параметра showFriends перенаправляется в микросервис ms-friend.
+        - id: recommended-friends-routing
           uri: lb://ms-friend
           predicates:
-            - Path=/api/v1/friends/**
+            - Path=/api/v1/account/search
+            - Query=showFriends
+          filters:
+            - RewritePath=/api/v1/account/search, /api/v1/friends/recommendations
 
+        # Во фронтенде есть баг: поиск по друзьям отправляет запрос в микросервис аккаунтов.
+        #
+        # Этот роутинг создан для решения проблемы. Запрос перенаправляется в микросервис ms-friend.
         - id: ms-friend-search-api
           uri: lb://ms-friend
           predicates:
             - Path=/api/v1/account/search/statusCode
           filters:
             - RewritePath=/api/v1/account/search/statusCode, /api/v1/friends
+
+        - id: ms-friend-api
+          uri: lb://ms-friend
+          predicates:
+            - Path=/api/v1/friends/**
 
         - id: mc-account-api-docs-root
           uri: lb://mc-account
