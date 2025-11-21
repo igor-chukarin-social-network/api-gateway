@@ -37,7 +37,7 @@ spring:
             - Path=/api/v1/account/search
             - Query=showFriends
           filters:
-            - RewritePath=/api/v1/account/search, /api/v1/friends/recommendations
+            - RewritePath=/api/v1/account/search, /api/v1/friends/recommendations/bypass
 
         # Во фронтенде есть баг: поиск по друзьям отправляет запрос в микросервис аккаунтов.
         #
